@@ -12,7 +12,7 @@ function glossary_tooltip_install()
     $name = 'Glossary';
 
     // Prevents duplication by checking if the vocabulary already exists.
-    $vocabularies = \Drupal\entityTypeManager()->getStorage('taxonomy_vocabulary')->loadMultiple();
+    $vocabularies = \Drupal::entityTypeManager()->getStorage('taxonomy_vocabulary')->loadMultiple();
 
     if (!isset($vocabularies[$vid])) {
         // Initializes the new taxonomy dictionary entity following business rules.
