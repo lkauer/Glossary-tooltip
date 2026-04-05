@@ -1,0 +1,5 @@
+tooltip:
+  version: 1.x
+  css:
+    component:
+      glossary_tooltip.css: {}

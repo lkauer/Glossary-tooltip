@@ -10,7 +10,6 @@ function glossary_tooltip_install()
     $vid = 'glossary';
     $name = 'Glossary';
 
-    // Verifica se o vocabulário já existe.
     $vocabularies = \Drupal\entityTypeManager()->getStorage('taxonomy_vocabulary')->loadMultiple();
 
     if (!isset($vocabularies[$vid])) {

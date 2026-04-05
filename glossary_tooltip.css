@@ -1,0 +1,66 @@
+.glossary-tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.glossary-highlight {
+    background: rgba(13, 121, 120, 0.1);
+
+    border-bottom: 1px solid #0D7978;
+
+    cursor: help;
+    display: inline-block;
+    padding: 0 2px;
+}
+
+.glossary-tooltip-box {
+    display: none;
+    /* hidden until hover */
+    z-index: 1000;
+
+    /* Text defaults */
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.4;
+
+    /* === Tooltips (Figma Spec) === */
+    box-sizing: border-box;
+
+    /* Auto layout */
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px 27px 16px 24px;
+    gap: 10px;
+
+    position: absolute;
+    width: 291px;
+    height: 110px;
+    background: #0D7978;
+    border: 1px solid #0D7978;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+
+    /* Positioning (centering under the word Instead of overlapping at 0,0) */
+    left: 50%;
+    top: 130%;
+    transform: translateX(-50%);
+}
+
+.glossary-tooltip-wrapper:hover .glossary-tooltip-box {
+    /* Auto layout dictates flex */
+    display: flex;
+}
+
+.glossary-tooltip-box .read-more {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 2px 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.glossary-tooltip-box .read-more:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
