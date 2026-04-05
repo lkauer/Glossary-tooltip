@@ -1,0 +1,7 @@
+name: Glossary Tooltip
+type: module
+description: Adds tooltips to glossary terms in content
+core_version_requirement: ^9
+package: Custom
+dependencies:
+  - taxonomy
