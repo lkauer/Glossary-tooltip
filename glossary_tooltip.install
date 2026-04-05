@@ -4,15 +4,18 @@ use Drupal\taxonomy\Entity\Vocabulary;
 
 /**
  * Implements hook_install().
+ * Automatically creates the 'glossary' vocabulary upon module installation.
  */
 function glossary_tooltip_install()
 {
     $vid = 'glossary';
     $name = 'Glossary';
 
+    // Prevents duplication by checking if the vocabulary already exists.
     $vocabularies = \Drupal\entityTypeManager()->getStorage('taxonomy_vocabulary')->loadMultiple();
 
     if (!isset($vocabularies[$vid])) {
+        // Initializes the new taxonomy dictionary entity following business rules.
         $vocabulary = Vocabulary::create([
             'vid' => $vid,
             'name' => $name,
