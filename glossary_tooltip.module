@@ -5,13 +5,13 @@
  * Contém os hooks e lógicas do módulo glossary_tooltip.
  */
 
-function glossary_tooltip_preprocess_html(array &$variables)
+function glossary_tooltip_node_view(array &$build, \Drupal\node\NodeInterface $node, \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display, $view_mode)
 {
-    if (!isset($variables['page']['#post_render'])) {
-        $variables['page']['#post_render'] = [];
+    if (!isset($build['#post_render'])) {
+        $build['#post_render'] = [];
     }
 
-    $variables['page']['#post_render'][] = function ($html, array $elements) {
+    $build['#post_render'][] = function ($html, array $elements) {
         if (empty($html)) {
             return $html;
         }
@@ -70,5 +70,5 @@ function glossary_tooltip_preprocess_html(array &$variables)
                 return $html;
             };
 
-    $variables['page']['#cache']['tags'][] = 'taxonomy_term_list:glossary';
+    $build['#cache']['tags'][] = 'taxonomy_term_list:glossary';
 }
